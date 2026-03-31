@@ -1,0 +1,111 @@
+<div class="form-container">
+  <div class="form-wrapper">
+    <h2>{{ isEditMode ? "Editar Tarea" : "Nueva Tarea" }}</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <div class="form-group">
+        <label for="title">Título</label>
+        <input
+          type="text"
+          id="title"
+          formControlName="title"
+          class="form-control"
+          [class.is-invalid]="title?.touched && title?.invalid"
+          placeholder="Ej: Implementar login"
+        />
+        <div class="error-text" *ngIf="title?.touched && title?.invalid">
+          <span *ngIf="title?.errors?.['required']">El título es requerido</span>
+          <span *ngIf="title?.errors?.['minlength']">
+            Mínimo 3 caracteres
+          </span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Descripción</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          class="form-control"
+          [class.is-invalid]="description?.touched && description?.invalid"
+          placeholder="Ej: Crear sistema de autenticación con JWT"
+          rows="4"
+        ></textarea>
+        <div class="error-text" *ngIf="description?.touched && description?.invalid">
+          <span *ngIf="description?.errors?.['required']">
+            La descripción es requerida
+          </span>
+          <span *ngIf="description?.errors?.['minlength']">
+            Mínimo 5 caracteres
+          </span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="priority">Prioridad</label>
+          <select
+            id="priority"
+            formControlName="priority"
+            class="form-control"
+          >
+            <option *ngFor="let p of priorities" [value]="p">
+              {{ p.toUpperCase() }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="status">Estado</label>
+          <select
+            id="status"
+            formControlName="status"
+            class="form-control"
+          >
+            <option *ngFor="let s of statuses" [value]="s">
+              {{ s.charAt(0).toUpperCase() + s.slice(1) }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="dueDate">Fecha de Vencimiento</label>
+        <input
+          type="date"
+          id="dueDate"
+          formControlName="dueDate"
+          class="form-control"
+          [class.is-invalid]="dueDate?.touched && dueDate?.invalid"
+        />
+        <div class="error-text" *ngIf="dueDate?.touched && dueDate?.invalid">
+          <span *ngIf="dueDate?.errors?.['required']">
+            La fecha es requerida
+          </span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="form.invalid || loading"
+        >
+          {{ loading ? "Guardando..." : isEditMode ? "Actualizar" : "Crear" }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="onCancel()"
+          [disabled]="loading"
+        >
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
