@@ -1,0 +1,33 @@
+<div class="summary-container">
+  <div class="summary-card">
+    <span class="summary-icon">📊</span>
+    <div>
+      <p class="summary-label">Total de tareas</p>
+      <p class="summary-value">{{ summary().total }}</p>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <span class="summary-icon">⏳</span>
+    <div>
+      <p class="summary-label">Pendientes</p>
+      <p class="summary-value">{{ summary().pending }}</p>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <span class="summary-icon">✅</span>
+    <div>
+      <p class="summary-label">Completadas</p>
+      <p class="summary-value">{{ summary().completed }}</p>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <span class="summary-icon">⚠️</span>
+    <div>
+      <p class="summary-label">Vencidas</p>
+      <p class="summary-value">{{ summary().overdue }}</p>
+    </div>
+  </div>
+</div>
