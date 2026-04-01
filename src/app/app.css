@@ -1,0 +1,15 @@
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #f3f4f6;
+}
+
+.app-main {
+  padding: 1.5rem 1rem 2rem;
+}
+
+.layout {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+

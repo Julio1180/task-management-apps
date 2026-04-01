@@ -1,59 +1,213 @@
-# TaskManagementApp
+# 📋 Task Management App - Angular 21
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.5.
+Aplicación de gestión de tareas desarrollada con **Angular 21**, **TypeScript** y **Componentes Standalone**.
 
-## Development server
+## 🎯 Características Principales
 
-To start a local development server, run:
+- ✅ Listado de tareas con información completa
+- ✅ Filtros por texto, estado y prioridad
+- ✅ Ordenación por fecha de vencimiento y prioridad
+- ✅ Crear nuevas tareas
+- ✅ Editar tareas existentes
+- ✅ Cambio rápido de estado (toggle)
+- ✅ Vista de detalle de cada tarea
+- ✅ Resumen con métricas
+- ✅ Interfaz responsiva
+- ✅ Validaciones en formularios
+
+## 📋 Requisitos Previos
+
+Asegúrate de tener instalado en tu sistema:
+
+- **Node.js** v20.x o superior
+- **npm** v10.x o superior
+- **Angular CLI** v21.0.0
+- **TypeScript** v5.3.0
+
+## 🚀 Instalación y Ejecución
+
+### 1. Clonar o descargar el repositorio
+
+```bash
+git clone https://github.com/tu-usuario/task-management-apps.git
+cd task-management-apps
+```
+
+### 2. Instalar dependencias
+
+```bash
+npm install
+```
+
+### 3. Ejecutar la aplicación
 
 ```bash
 ng serve
+# O con watch
+ng serve --watch
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+La aplicación estará disponible en `http://localhost:4200`
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### 4. Compilar para producción
 
 ```bash
-ng generate component component-name
+ng build --configuration production
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Los archivos compilados estarán en la carpeta `dist/`.
 
-```bash
-ng generate --help
+## 📁 Estructura del Proyecto
+
+```
+src/app/
+├── models/
+│   └── task.model.ts                 # Interfaces y tipos de datos
+├── services/
+│   └── task.service.ts               # Lógica de negocio
+├── components/
+│   ├── app-header/                   # Encabezado principal
+│   ├── task-summary/                 # Resumen de métricas
+│   ├── task-list/                    # Listado con filtros
+│   ├── task-form/                    # Formulario de creación/edición
+│   └── task-detail/                  # Vista detallada de tarea
+├── app.routes.ts                     # Definición de rutas
+├── app.config.ts                     # Configuración de la aplicación
+├── app.component.ts/html/css         # Componente raíz
+└── main.ts                           # Punto de entrada
 ```
 
-## Building
+## 🛠️ Decisiones Técnicas
 
-To build the project run:
+### Componentes Standalone
+
+- **Por qué**: Simplificar la estructura, mejor tree-shaking y performance
+- **Cómo**: Cada componente tiene `standalone: true` e importa sus dependencias
+
+### Reactive Forms (Formularios Reactivos)
+
+- **Por qué**: Control granular, validaciones avanzadas y mejor testing
+- **Cómo**: Uso de `FormBuilder` y `FormGroup` con validadores
+
+### Signals (Angular Signals)
+
+- **Por qué**: Reactividad granular, mejor performance, menos re-renders
+- **Cómo**: Se utilizan en el servicio para estado global reactivo
+
+### Datos Mock (En memoria)
+
+- **Por qué**: No requiere backend, simplifica el desarrollo
+- **Cómo**: Los datos se almacenan en `TaskService` usando Signals
+
+### Routing con lazy loading ready
+
+- **Por qué**: Escalabilidad futura
+- **Cómo**: Estructura modular lista para implementar lazy loading
+
+## 🧪 Características Implementadas
+
+### ✅ Requisitos Funcionales
+
+1. **Listado de tareas**: ✓ Muestra título, descripción, prioridad, estado, fecha
+2. **Filtros**: ✓ Por texto, estado y prioridad
+3. **Ordenación**: ✓ Por fecha de vencimiento y prioridad
+4. **Alta de tarea**: ✓ Validaciones mínimas (título, prioridad, fecha)
+5. **Edición**: ✓ Editar cualquier tarea existente
+6. **Cambio rápido**: ✓ Toggle de estado desde el listado
+7. **Detalle**: ✓ Vista en `/tasks/:id`
+8. **Resumen**: ✓ Métricas totales, pendientes, completadas, vencidas
+
+### ✅ Requisitos Técnicos
+
+- Angular 21 ✓
+- TypeScript ✓
+- Componentes Standalone ✓
+- Routing ✓
+- Formularios Reactivos ✓
+- Manejo de datos con Signals ✓
+
+### ✅ Bonus Opcionales
+
+- Uso de Signals: ✓ En servicio y componentes
+- Manejo de estados vacíos: ✓ "No hay tareas"
+- Interfaz accesible: ✓ Labels, aria-labels implícitos, navegación teclado
+- Diseño responsivo: ✓ Mobile-first
+
+## 📝 Supuestos Realizados
+
+1. **Datos persistentes en sesión**: Los datos se guardan en memoria durante la sesión
+2. **IDs únicos**: Generados con `Date.now()`
+3. **Fechas en zona horaria local**: Se formatean según locale "es-ES"
+4. **Sin autenticación**: Aplicación abierta al público
+5. **Tareas de prueba**: Incluidas 5 tareas de ejemplo al iniciar
+
+## 🎨 Guía de Estilos
+
+- **Colores principales**: Gradiente púrpura (#667eea - #764ba2)
+- **Tipografía**: System fonts para mejor performance
+- **Responsive**: Breakpoints en 640px y 768px
+- **Accesibilidad**: Contraste WCAG AA
+
+## 🐛 Validaciones Incluidas
+
+### Formulario de Tarea
+
+- **Título**: Requerido, mínimo 3 caracteres
+- **Descripción**: Requerida, mínimo 5 caracteres
+- **Prioridad**: Requerida (low, medium, high)
+- **Estado**: Requerido (pending, in_progress, done)
+- **Fecha**: Requerida, formato válido
+
+## 🚀 Próximas Mejoras (Opcionales)
+
+- [ ] Tests unitarios con Jasmine/Karma
+- [ ] Lazy loading de rutas
+- [ ] Persistencia en localStorage
+- [ ] Backend API REST
+- [ ] WebSockets para tiempo real
+- [ ] Animaciones de transición
+- [ ] Modo oscuro
+- [ ] Exportar tareas a PDF/CSV
+- [ ] Notificaciones de tareas vencidas
+
+## 📦 Scripts Disponibles
 
 ```bash
-ng build
-```
+# Desarrollo
+ng serve
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+# Build producción
+ng build --configuration production
 
-## Running unit tests
+# Linting
+ng lint
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
+# Tests
 ng test
+
+# Generar componente
+ng generate component nombre
+
+# Generar servicio
+ng generate service nombre
 ```
 
-## Running end-to-end tests
+## 🔧 Configuración TypeScript
 
-For end-to-end (e2e) testing, run:
+El proyecto usa `tsconfig.json` con:
 
-```bash
-ng e2e
-```
+- Strict mode habilitado
+- Target: ES2022
+- Module: ESNext
+- Lib: ES2022, DOM
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## 📞 Soporte y Contacto
 
-## Additional Resources
+Para dudas o sugerencias sobre la implementación, consulta la documentación oficial:
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- [Angular 21 Docs](https://angular.io/docs)
+- [TypeScript Docs](https://www.typescriptlang.org/docs/)
+
+---
+
+**Desarrollado con Angular 21**
