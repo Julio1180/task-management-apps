@@ -1,0 +1,110 @@
+<div class="task-list-container">
+  <div class="filters-section">
+    <h3>Filtros</h3>
+    <div class="filters">
+      <div class="filter-group">
+        <input
+          type="text"
+          placeholder="🔍 Buscar por título"
+          [value]="searchText()"
+          (input)="searchText.set($any($event.target).value)"
+          class="search-input"
+        />
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-group">
+          <label for="status-filter">Estado:</label>
+          <select
+            id="status-filter"
+            [value]="selectedStatus()"
+            (change)="selectedStatus.set($any($event.target).value)"
+            class="filter-select"
+          >
+            <option *ngFor="let s of statuses" [value]="s">
+              {{ s === "all" ? "Todos" : s.replace("_", " ") }}
+            </option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="priority-filter">Prioridad:</label>
+          <select
+            id="priority-filter"
+            [value]="selectedPriority()"
+            (change)="selectedPriority.set($any($event.target).value)"
+            class="filter-select"
+          >
+            <option *ngFor="let p of priorities" [value]="p">
+              {{ p === "all" ? "Todas" : p }}
+            </option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="sort-filter">Ordenar por:</label>
+          <select
+            id="sort-filter"
+            [value]="sortBy()"
+            (change)="sortBy.set($any($event.target).value)"
+            class="filter-select"
+          >
+            <option value="dueDate">Fecha de vencimiento</option>
+            <option value="priority">Prioridad</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tasks-section">
+    <div class="no-tasks" *ngIf="filteredTasks().length === 0">
+      <p>📭 No hay tareas que coincidan con los filtros</p>
+    </div>
+
+    <div class="tasks-grid" *ngIf="filteredTasks().length > 0">
+      <div
+        class="task-card"
+        *ngFor="let task of filteredTasks()"
+        [routerLink]="['/tasks', task.id]"
+      >
+        <div class="task-header">
+          <h4 class="task-title">{{ task.title }}</h4>
+          <div class="task-actions">
+            <button
+              class="btn-status"
+              [title]="'Estado: ' + task.status"
+              (click)="toggleTaskStatus(task); $event.stopPropagation()"
+            >
+              {{ task.status === "done" ? "✅" : task.status === "in_progress" ? "🔄" : "⭕" }}
+            </button>
+            <button
+              class="btn-delete"
+              title="Eliminar tarea"
+              (click)="deleteTask(task.id, $event)"
+            >
+              🗑️
+            </button>
+          </div>
+        </div>
+
+        <p class="task-description">{{ task.description }}</p>
+
+        <div class="task-meta">
+          <span [ngClass]="'badge ' + getStatusBadgeClass(task.status)">
+            {{ task.status.replace("_", " ") }}
+          </span>
+          <span [ngClass]="'badge ' + getPriorityBadgeClass(task.priority)">
+            {{ task.priority }}
+          </span>
+          <span
+            class="due-date"
+            [class.overdue]="isOverdue(task.dueDate)"
+          >
+            📅 {{ formatDate(task.dueDate) }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
