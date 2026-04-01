@@ -1,0 +1,63 @@
+<div class="detail-container">
+  <div class="detail-wrapper" *ngIf="task(); else notFound">
+    <div class="detail-header">
+      <button class="btn-back" (click)="goBack()" title="Volver">
+        ← Volver
+      </button>
+      <div class="detail-actions">
+        <button class="btn btn-primary" (click)="editTask()">
+          ✏️ Editar
+        </button>
+        <button class="btn btn-danger" (click)="deleteTask()">
+          🗑️ Eliminar
+        </button>
+      </div>
+    </div>
+
+    <div class="detail-content">
+      <h1 class="task-title">{{ task()!.title }}</h1>
+
+      <div class="task-status-section">
+        <span class="status-badge">
+          {{ getStatusIcon(task()!.status) }} {{ getStatusLabel(task()!.status) }}
+        </span>
+        <span class="priority-badge">
+          {{ getPriorityIcon(task()!.priority) }} {{ task()!.priority }}
+        </span>
+      </div>
+
+      <div class="task-description-section">
+        <h3>Descripción</h3>
+        <p class="task-description">{{ task()!.description }}</p>
+      </div>
+
+      <div class="task-info-grid">
+        <div class="info-item">
+          <label>Fecha de Vencimiento</label>
+          <p [class.overdue]="isOverdue(task()!.dueDate)">
+            📅 {{ formatDate(task()!.dueDate) }}
+          </p>
+        </div>
+
+        <div class="info-item">
+          <label>Creada el</label>
+          <p>🕐 {{ formatDate(task()!.createdAt) }}</p>
+        </div>
+
+        <div class="info-item">
+          <label>ID de tarea</label>
+          <p class="task-id">{{ task()!.id }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #notFound>
+    <div class="not-found">
+      <p>❌ Tarea no encontrada</p>
+      <button class="btn btn-primary" (click)="goBack()">
+        Volver al listado
+      </button>
+    </div>
+  </ng-template>
+</div>
