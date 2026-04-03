@@ -1,6 +1,7 @@
 import { TestBed } from "@angular/core/testing";
 import { TaskService } from "./task.service";
 import { Task } from "../models/task.model";
+import { describe, it, expect, beforeEach } from "vitest";
 
 describe("TaskService", () => {
   let service: TaskService;
@@ -17,7 +18,7 @@ describe("TaskService", () => {
   describe("getTasks", () => {
     it("should return all tasks", () => {
       const tasks = service.getTasks();
-      expect(tasks()).toEqual(jasmine.any(Array));
+      expect(Array.isArray(tasks())).toBe(true);
       expect(tasks().length).toBe(5);
     });
   });
@@ -122,8 +123,9 @@ describe("TaskService", () => {
       const sorted = service.getFilteredAndSortedTasks();
 
       for (let i = 0; i < sorted.length - 1; i++) {
-        expect(new Date(sorted[i].dueDate).getTime())
-          .toBeLessThanOrEqual(new Date(sorted[i + 1].dueDate).getTime());
+        expect(new Date(sorted[i].dueDate).getTime()).toBeLessThanOrEqual(
+          new Date(sorted[i + 1].dueDate).getTime()
+        );
       }
     });
 
@@ -134,8 +136,9 @@ describe("TaskService", () => {
 
       const priorityOrder: Record<string, number> = { high: 3, medium: 2, low: 1 };
       for (let i = 0; i < sorted.length - 1; i++) {
-        expect(priorityOrder[sorted[i].priority])
-          .toBeGreaterThanOrEqual(priorityOrder[sorted[i + 1].priority]);
+        expect(priorityOrder[sorted[i].priority]).toBeGreaterThanOrEqual(
+          priorityOrder[sorted[i + 1].priority]
+        );
       }
     });
   });
