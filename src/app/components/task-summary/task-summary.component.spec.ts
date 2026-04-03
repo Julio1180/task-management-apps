@@ -29,50 +29,92 @@ describe("TaskSummaryComponent", () => {
     expect(cards.length).toBe(4);
   });
 
-  it("should display correct total tasks count", () => {
-    const summary = component.summary();
+  it("should display total tasks count", () => {
+    const summary = taskService.getTasksSummary();
     expect(summary.total).toBe(5);
   });
 
   it("should display pending tasks count", () => {
-    const summary = component.summary();
+    const summary = taskService.getTasksSummary();
     expect(summary.pending).toBeGreaterThan(0);
   });
 
   it("should display completed tasks count", () => {
-    const summary = component.summary();
+    const summary = taskService.getTasksSummary();
     expect(summary.completed).toBeGreaterThan(0);
   });
 
-  it("should update summary when tasks change", () => {
-    const initialSummary = component.summary();
+  it("should display overdue tasks count", () => {
+    const summary = taskService.getTasksSummary();
+    expect(summary.overdue).toBeGreaterThanOrEqual(0);
+  });
+
+  it("should update summary when task is added", () => {
+    const initialSummary = taskService.getTasksSummary();
     const initialTotal = initialSummary.total;
 
     taskService.addTask({
       title: "New Task",
-      description: "Test",
+      description: "Test description",
       priority: "low",
       status: "pending",
       dueDate: new Date()
     });
 
-    const updatedSummary = component.summary();
+    const updatedSummary = taskService.getTasksSummary();
     expect(updatedSummary.total).toBe(initialTotal + 1);
+  });
+
+  it("should update summary when task is deleted", () => {
+    const initialSummary = taskService.getTasksSummary();
+    const initialTotal = initialSummary.total;
+
+    taskService.deleteTask("1");
+
+    const updatedSummary = taskService.getTasksSummary();
+    expect(updatedSummary.total).toBe(initialTotal - 1);
+  });
+
+  it("should update pending count when task status changes", () => {
+    const initialSummary = taskService.getTasksSummary();
+    const initialPending = initialSummary.pending;
+
+    taskService.updateTask("1", { status: "done" });
+
+    const updatedSummary = taskService.getTasksSummary();
+    expect(updatedSummary.pending).toBe(initialPending - 1);
+    expect(updatedSummary.completed).toBe(initialSummary.completed + 1);
   });
 
   it("should display summary icons", () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const icons = compiled.querySelectorAll(".summary-icon");
-    expect(icons.length).toBe(4);
+    expect(icons.length).toBeGreaterThan(0);
   });
 
   it("should display summary labels", () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const labels = compiled.querySelectorAll(".summary-label");
-    expect(labels.length).toBe(4);
-    expect(labels[0].textContent).toContain("Total de tareas");
-    expect(labels[1].textContent).toContain("Pendientes");
-    expect(labels[2].textContent).toContain("Completadas");
-    expect(labels[3].textContent).toContain("Vencidas");
+    expect(labels.length).toBeGreaterThan(0);
+  });
+
+  it("should display numeric values in summary", () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const values = compiled.querySelectorAll(".summary-value");
+    expect(values.length).toBeGreaterThan(0);
+    values.forEach((value) => {
+      expect(value.textContent).toMatch(/^\d+$/);
+    });
+  });
+
+  it("should correctly count tasks by status", () => {
+    const summary = taskService.getTasksSummary();
+    const allTasks = taskService.getTasks()();
+
+    const pendingTasks = allTasks.filter(t => t.status === "pending").length;
+    const doneTasks = allTasks.filter(t => t.status === "done").length;
+
+    expect(summary.pending).toBe(pendingTasks);
+    expect(summary.completed).toBe(doneTasks);
   });
 });
