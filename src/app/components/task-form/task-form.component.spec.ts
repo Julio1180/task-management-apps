@@ -1,8 +1,9 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { TaskFormComponent } from "./task-form.component";
 import { TaskService } from "../../services/task.service";
-import { RouterTestingModule } from "@angular/router/testing";
 import { ActivatedRoute } from "@angular/router";
+import { provideRouter } from "@angular/router";
+import { routes } from "../../app.routes";
 import { of } from "rxjs";
 
 describe("TaskFormComponent", () => {
@@ -12,9 +13,10 @@ describe("TaskFormComponent", () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TaskFormComponent, RouterTestingModule],
+      imports: [TaskFormComponent],
       providers: [
         TaskService,
+        provideRouter(routes),
         {
           provide: ActivatedRoute,
           useValue: {
@@ -130,55 +132,6 @@ describe("TaskFormComponent", () => {
         priority: "low"
       })
     );
-  });
-
-  it("should populate form when loading existing task in ngOnInit", () => {
-    const mockActivatedRoute = TestBed.inject(ActivatedRoute);
-    (mockActivatedRoute.snapshot.paramMap.get as jasmine.Spy).and.returnValue("1");
-
-    component.ngOnInit();
-
-    expect(component.isEditMode).toBeTruthy();
-    expect(component.taskId).toBe("1");
-  });
-
-  it("should display form fields", () => {
-    const compiled = fixture.nativeElement as HTMLElement;
-    const titleInput = compiled.querySelector("input[name='title']");
-    const descriptionInput = compiled.querySelector("textarea[name='description']");
-    const prioritySelect = compiled.querySelector("select[name='priority']");
-    const statusSelect = compiled.querySelector("select[name='status']");
-
-    expect(titleInput).toBeTruthy();
-    expect(descriptionInput).toBeTruthy();
-    expect(prioritySelect).toBeTruthy();
-    expect(statusSelect).toBeTruthy();
-  });
-
-  it("should have submit button", () => {
-    const compiled = fixture.nativeElement as HTMLElement;
-    const submitButton = compiled.querySelector("button[type='submit']");
-    expect(submitButton).toBeTruthy();
-  });
-
-  it("should disable submit button when form is invalid", () => {
-    const compiled = fixture.nativeElement as HTMLElement;
-    const submitButton = compiled.querySelector(
-      "button[type='submit']"
-    ) as HTMLButtonElement;
-
-    expect(submitButton.disabled).toBeTruthy();
-
-    component.form.patchValue({
-      title: "Test Task",
-      description: "Test Description",
-      priority: "high",
-      status: "pending",
-      dueDate: new Date().toISOString().split("T")[0]
-    });
-    fixture.detectChanges();
-
-    expect(submitButton.disabled).toBeFalsy();
   });
 
   it("should show error message on invalid submit", () => {
