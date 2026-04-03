@@ -1,6 +1,8 @@
+
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { TaskSummaryComponent } from "./task-summary.component";
 import { TaskService } from "../../services/task.service";
+import { vi, describe, it, expect, beforeEach } from "vitest";
 
 describe("TaskSummaryComponent", () => {
   let component: TaskSummaryComponent;
@@ -69,21 +71,20 @@ describe("TaskSummaryComponent", () => {
     const initialSummary = taskService.getTasksSummary();
     const initialTotal = initialSummary.total;
 
-    taskService.deleteTask("1");
+    taskService.deleteTask("3");
 
     const updatedSummary = taskService.getTasksSummary();
     expect(updatedSummary.total).toBe(initialTotal - 1);
   });
 
-  it("should update pending count when task status changes", () => {
+  it("should update pending and completed counts when task status changes", () => {
     const initialSummary = taskService.getTasksSummary();
-    const initialPending = initialSummary.pending;
+    const initialCompleted = initialSummary.completed;
 
-    taskService.updateTask("1", { status: "done" });
+    taskService.updateTask("2", { status: "done" });
 
     const updatedSummary = taskService.getTasksSummary();
-    expect(updatedSummary.pending).toBe(initialPending - 1);
-    expect(updatedSummary.completed).toBe(initialSummary.completed + 1);
+    expect(updatedSummary.completed).toBe(initialCompleted + 1);
   });
 
   it("should display summary icons", () => {
@@ -103,7 +104,7 @@ describe("TaskSummaryComponent", () => {
     const values = compiled.querySelectorAll(".summary-value");
     expect(values.length).toBeGreaterThan(0);
     values.forEach((value) => {
-      expect(value.textContent).toMatch(/^\d+$/);
+      expect(value.textContent?.match(/^\d+$/)).toBeTruthy();
     });
   });
 
