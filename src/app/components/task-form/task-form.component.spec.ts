@@ -4,7 +4,7 @@ import { TaskService } from "../../services/task.service";
 import { ActivatedRoute } from "@angular/router";
 import { provideRouter } from "@angular/router";
 import { routes } from "../../app.routes";
-import { of } from "rxjs";
+import { vi, describe, it, expect, beforeEach } from "vitest";
 
 describe("TaskFormComponent", () => {
   let component: TaskFormComponent;
@@ -95,7 +95,7 @@ describe("TaskFormComponent", () => {
   });
 
   it("should submit form and create new task", () => {
-    spyOn(taskService, "addTask").and.callThrough();
+    const spy = vi.spyOn(taskService, "addTask");
 
     component.form.patchValue({
       title: "New Task",
@@ -107,11 +107,12 @@ describe("TaskFormComponent", () => {
 
     component.onSubmit();
 
-    expect(taskService.addTask).toHaveBeenCalled();
+    expect(spy).toHaveBeenCalled();
+    spy.mockRestore();
   });
 
   it("should update task when in edit mode", () => {
-    spyOn(taskService, "updateTask").and.callThrough();
+    const spy = vi.spyOn(taskService, "updateTask");
 
     component.isEditMode = true;
     component.taskId = "1";
@@ -125,13 +126,14 @@ describe("TaskFormComponent", () => {
 
     component.onSubmit();
 
-    expect(taskService.updateTask).toHaveBeenCalledWith(
+    expect(spy).toHaveBeenCalledWith(
       "1",
-      jasmine.objectContaining({
+      expect.objectContaining({
         title: "Updated Task",
         priority: "low"
       })
     );
+    spy.mockRestore();
   });
 
   it("should show error message on invalid submit", () => {
@@ -154,8 +156,9 @@ describe("TaskFormComponent", () => {
   });
 
   it("should have cancel button that navigates back", () => {
-    spyOn(component["router"], "navigate");
+    const spy = vi.spyOn(component["router"], "navigate");
     component.onCancel();
-    expect(component["router"].navigate).toHaveBeenCalledWith(["/tasks"]);
+    expect(spy).toHaveBeenCalledWith(["/tasks"]);
+    spy.mockRestore();
   });
 });
