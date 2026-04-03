@@ -79,11 +79,17 @@ describe("TaskSummaryComponent", () => {
 
   it("should update pending and completed counts when task status changes", () => {
     const initialSummary = taskService.getTasksSummary();
+    const initialPending = initialSummary.pending;
     const initialCompleted = initialSummary.completed;
 
-    taskService.updateTask("2", { status: "done" });
+    // Encuentra una tarea pending y cámbiala a done
+    const pendingTask = taskService.getTasks()().find(t => t.status === "pending");
+    if (pendingTask) {
+      taskService.updateTask(pendingTask.id, { status: "done" });
+    }
 
     const updatedSummary = taskService.getTasksSummary();
+    expect(updatedSummary.pending).toBe(initialPending - 1);
     expect(updatedSummary.completed).toBe(initialCompleted + 1);
   });
 
