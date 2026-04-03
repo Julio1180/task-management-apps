@@ -1,213 +1,178 @@
-# 📋 Task Management App - Angular 21
+📋 Task Management App – Angular 21
 
-Aplicación de gestión de tareas desarrollada con **Angular 21**, **TypeScript** y **Componentes Standalone**.
+Task management application developed with Angular 21, TypeScript, and standalone components, with a focus on modern architecture, scalability, and best practices.
 
-## 🎯 Características Principales
+🎯 Features
+✅ Task management (Create, Read, Update, Delete)
+✅ Filtering by text, status and priority
+✅ Sorting by due date and priority
+✅ Task detail view
+✅ Task summary with metrics
+✅ Quick status toggle
+✅ Reactive forms with validation
+✅ Responsive UI (mobile-first)
 
-- ✅ Listado de tareas con información completa
-- ✅ Filtros por texto, estado y prioridad
-- ✅ Ordenación por fecha de vencimiento y prioridad
-- ✅ Crear nuevas tareas
-- ✅ Editar tareas existentes
-- ✅ Cambio rápido de estado (toggle)
-- ✅ Vista de detalle de cada tarea
-- ✅ Resumen con métricas
-- ✅ Interfaz responsiva
-- ✅ Validaciones en formularios
+🧱 Architecture & Technical Decisions
 
-## 📋 Requisitos Previos
+Standalone Components
+→ Simplified architecture and better performance (tree-shaking)
+Reactive Forms
+→ Advanced validation and full control over form state
+Signals (Angular)
+→ Fine-grained reactivity and optimized rendering
+Separation of concerns
+→ Business logic handled in services
+→ UI handled in components
+Mock data (in-memory)
+→ No backend required, using reactive state
+Routing ready for scalability
+→ Structure prepared for lazy loading
 
-Asegúrate de tener instalado en tu sistema:
-
-- **Node.js** v20.x o superior
-- **npm** v10.x o superior
-- **Angular CLI** v21.0.0
-- **TypeScript** v5.3.0
-
-## 🚀 Instalación y Ejecución
-
-### 1. Clonar o descargar el repositorio
-
-```bash
-git clone https://github.com/tu-usuario/task-management-apps.git
-cd task-management-apps
-```
-
-### 2. Instalar dependencias
-
-```bash
-npm install
-```
-
-### 3. Ejecutar la aplicación
-
-```bash
-ng serve
-# O con watch
-ng serve --watch
-```
-
-La aplicación estará disponible en `http://localhost:4200`
-
-### 4. Compilar para producción
-
-```bash
-ng build --configuration production
-```
-
-Los archivos compilados estarán en la carpeta `dist/`.
-
-## 📁 Estructura del Proyecto
-
-```
+📁 Project Structure
 src/app/
-├── models/
-│   └── task.model.ts                 # Interfaces y tipos de datos
-├── services/
-│   └── task.service.ts               # Lógica de negocio
-├── components/
-│   ├── app-header/                   # Encabezado principal
-│   ├── task-summary/                 # Resumen de métricas
-│   ├── task-list/                    # Listado con filtros
-│   ├── task-form/                    # Formulario de creación/edición
-│   └── task-detail/                  # Vista detallada de tarea
-├── app.routes.ts                     # Definición de rutas
-├── app.config.ts                     # Configuración de la aplicación
-├── app.component.ts/html/css         # Componente raíz
-└── main.ts                           # Punto de entrada
-```
+├── models/ # Interfaces and types
+├── services/ # Business logic (TaskService)
+├── components/ # UI components (standalone)
+├── app.routes.ts # Routing configuration
+├── app.config.ts # App configuration
+├── app.component # Root component
+└── main.ts # Entry point
 
-## 🛠️ Decisiones Técnicas
+🚀 Installation & Run
 
-### Componentes Standalone
+1. Clone the repository
+   git clone https://github.com/Julio1180/task-management-apps.git
+   cd task-management-apps
+2. Install dependencies
+   npm install
+3. Run the application
+   ng serve
 
-- **Por qué**: Simplificar la estructura, mejor tree-shaking y performance
-- **Cómo**: Cada componente tiene `standalone: true` e importa sus dependencias
+👉 http://localhost:4200
 
-### Reactive Forms (Formularios Reactivos)
+🏗️ Build for Production
+ng build --configuration production
+🧪 Testing
+✅ 84 unit tests implemented
+✅ Built with Vitest
+✅ Covers:
+Business logic
+Components
+Routing
+Forms
+UI behavior
+📊 Functional Coverage
+Core Features
+Task list with full information
+Filtering (text, status, priority)
+Sorting (date, priority)
+Create & edit tasks
+Quick status toggle
+Task detail view (/tasks/:id)
+Summary dashboard (metrics)
+Technical Features
+Angular 21
+TypeScript
+Standalone Components
+Reactive Forms
+Signals
+Routing
+🎨 UX / UI
+Mobile-first responsive design
+Clean and minimal interface
+Accessible (labels, navigation, contrast)
+Smooth and intuitive user experience
 
-- **Por qué**: Control granular, validaciones avanzadas y mejor testing
-- **Cómo**: Uso de `FormBuilder` y `FormGroup` con validadores
+🧠 Assumptions
+Data stored in memory (no persistence)
+IDs generated with Date.now()
+Locale set to es-ES
+No authentication required
+Sample data included on load
 
-### Signals (Angular Signals)
+📝 Form Validations
+Title → required (min 3 chars)
+Description → required (min 5 chars)
+Priority → required
+Status → required
+Due date → required and valid
 
-- **Por qué**: Reactividad granular, mejor performance, menos re-renders
-- **Cómo**: Se utilizan en el servicio para estado global reactivo
+🚀 Future Improvements
+LocalStorage / persistence layer
+Backend API (Node.js / Express)
+Lazy loading modules
+Dark mode
+Animations
+Notifications
 
-### Datos Mock (En memoria)
+📦 Scripts
+ng serve # Development
+ng build # Production build
+ng test # Run tests
+ng lint # Linting
 
-- **Por qué**: No requiere backend, simplifica el desarrollo
-- **Cómo**: Los datos se almacenan en `TaskService` usando Signals
+🔥 Key Highlights
+✔ Modern Angular 21 architecture
+✔ Strong focus on scalability and maintainability
+✔ Fully tested and structured
+✔ Clean separation of concerns
+✔ Production-ready approach
 
-### Routing con lazy loading ready
+💬 Conclusion
+This project reflects a structured and scalable frontend architecture, focused on maintainability, performance, and real-world user behavior.
 
-- **Por qué**: Escalabilidad futura
-- **Cómo**: Estructura modular lista para implementar lazy loading
+🇪🇸 Versión en Español
+📋 Resumen
 
-## 🧪 Características Implementadas
+Aplicación de gestión de tareas desarrollada con Angular 21, TypeScript y componentes standalone.
 
-### ✅ Requisitos Funcionales
+🎯 Características
+CRUD de tareas
+Filtros por texto, estado y prioridad
+Ordenación
+Vista de detalle
+Resumen de métricas
+Validaciones de formularios
+UI responsive
 
-1. **Listado de tareas**: ✓ Muestra título, descripción, prioridad, estado, fecha
-2. **Filtros**: ✓ Por texto, estado y prioridad
-3. **Ordenación**: ✓ Por fecha de vencimiento y prioridad
-4. **Alta de tarea**: ✓ Validaciones mínimas (título, prioridad, fecha)
-5. **Edición**: ✓ Editar cualquier tarea existente
-6. **Cambio rápido**: ✓ Toggle de estado desde el listado
-7. **Detalle**: ✓ Vista en `/tasks/:id`
-8. **Resumen**: ✓ Métricas totales, pendientes, completadas, vencidas
+🧱 Arquitectura
+Componentes standalone
+Formularios reactivos
+Signals (reactividad)
+Separación de responsabilidades
+Datos mock en memoria
+Routing preparado para escalabilidad
 
-### ✅ Requisitos Técnicos
-
-- Angular 21 ✓
-- TypeScript ✓
-- Componentes Standalone ✓
-- Routing ✓
-- Formularios Reactivos ✓
-- Manejo de datos con Signals ✓
-
-### ✅ Bonus Opcionales
-
-- Uso de Signals: ✓ En servicio y componentes
-- Manejo de estados vacíos: ✓ "No hay tareas"
-- Interfaz accesible: ✓ Labels, aria-labels implícitos, navegación teclado
-- Diseño responsivo: ✓ Mobile-first
-
-## 📝 Supuestos Realizados
-
-1. **Datos persistentes en sesión**: Los datos se guardan en memoria durante la sesión
-2. **IDs únicos**: Generados con `Date.now()`
-3. **Fechas en zona horaria local**: Se formatean según locale "es-ES"
-4. **Sin autenticación**: Aplicación abierta al público
-5. **Tareas de prueba**: Incluidas 5 tareas de ejemplo al iniciar
-
-## 🎨 Guía de Estilos
-
-- **Colores principales**: Gradiente púrpura (#667eea - #764ba2)
-- **Tipografía**: System fonts para mejor performance
-- **Responsive**: Breakpoints en 640px y 768px
-- **Accesibilidad**: Contraste WCAG AA
-
-## 🐛 Validaciones Incluidas
-
-### Formulario de Tarea
-
-- **Título**: Requerido, mínimo 3 caracteres
-- **Descripción**: Requerida, mínimo 5 caracteres
-- **Prioridad**: Requerida (low, medium, high)
-- **Estado**: Requerido (pending, in_progress, done)
-- **Fecha**: Requerida, formato válido
-
-## 🚀 Próximas Mejoras (Opcionales)
-
-- [ ] Tests unitarios con Jasmine/Karma
-- [ ] Lazy loading de rutas
-- [ ] Persistencia en localStorage
-- [ ] Backend API REST
-- [ ] WebSockets para tiempo real
-- [ ] Animaciones de transición
-- [ ] Modo oscuro
-- [ ] Exportar tareas a PDF/CSV
-- [ ] Notificaciones de tareas vencidas
-
-## 📦 Scripts Disponibles
-
-```bash
-# Desarrollo
+🚀 Instalación
+git clone https://github.com/Julio1180/task-management-apps.git
+cd task-management-apps
+npm install
 ng serve
 
-# Build producción
-ng build --configuration production
+🧪 Testing
+84 tests unitarios
+Validación de lógica + UI
+Framework: Vitest
 
-# Linting
-ng lint
+📊 Cobertura funcional
+Listado de tareas
+Filtros y ordenación
+Creación y edición
+Toggle de estado
+Vista de detalle
+Resumen
 
-# Tests
-ng test
+🎨 UX / UI
+Diseño responsive
+Interfaz limpia
+Accesibilidad básica
+Experiencia de usuario optimizada
 
-# Generar componente
-ng generate component nombre
+🧠 Supuestos
+Datos en memoria
+IDs con Date.now()
+Sin autenticación
+Datos de ejemplo incluidos
 
-# Generar servicio
-ng generate service nombre
-```
-
-## 🔧 Configuración TypeScript
-
-El proyecto usa `tsconfig.json` con:
-
-- Strict mode habilitado
-- Target: ES2022
-- Module: ESNext
-- Lib: ES2022, DOM
-
-## 📞 Soporte y Contacto
-
-Para dudas o sugerencias sobre la implementación, consulta la documentación oficial:
-
-- [Angular 21 Docs](https://angular.io/docs)
-- [TypeScript Docs](https://www.typescriptlang.org/docs/)
-
----
-
-**Desarrollado con Angular 21**
+🔥 Conclusión
+Este proyecto refleja una arquitectura frontend estructurada y escalable, centrada en mantenibilidad, rendimiento y comportamiento real del usuario.
