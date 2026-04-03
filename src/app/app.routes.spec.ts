@@ -1,26 +1,36 @@
-import { TestBed } from '@angular/core/testing';
-import { Router } from '@angular/router';
-import { provideRouter } from '@angular/router';
-import { routes } from './app.routes';
+import { routes } from "./app.routes";
+import { TaskListComponent } from "./components/task-list/task-list.component";
+import { TaskFormComponent } from "./components/task-form/task-form.component";
+import { TaskDetailComponent } from "./components/task-detail/task-detail.component";
 
-describe('App Routing', () => {
-  let router: Router;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      providers: [provideRouter(routes)]
-    }).compileComponents();
-
-    router = TestBed.inject(Router);
+describe("App Routes", () => {
+  it("should have correct number of routes", () => {
+    expect(routes.length).toBe(5);
   });
 
-  it('should navigate to tasks route', () => {
-    const route = routes.find(r => r.path === 'tasks');
-    expect(route).toBeDefined();
+  it("should redirect empty path to tasks", () => {
+    const emptyRoute = routes.find((r) => r.path === "");
+    expect(emptyRoute?.redirectTo).toBe("tasks");
+    expect(emptyRoute?.pathMatch).toBe("full");
   });
 
-  it('should navigate to create task route', () => {
-    const route = routes.find(r => r.path === 'tasks/create');
-    expect(route).toBeDefined();
+  it("should have tasks list route", () => {
+    const tasksRoute = routes.find((r) => r.path === "tasks");
+    expect(tasksRoute?.component).toBe(TaskListComponent);
+  });
+
+  it("should have create task route", () => {
+    const createRoute = routes.find((r) => r.path === "tasks/create");
+    expect(createRoute?.component).toBe(TaskFormComponent);
+  });
+
+  it("should have task detail route with id parameter", () => {
+    const detailRoute = routes.find((r) => r.path === "tasks/:id");
+    expect(detailRoute?.component).toBe(TaskDetailComponent);
+  });
+
+  it("should have edit task route with id parameter", () => {
+    const editRoute = routes.find((r) => r.path === "tasks/:id/edit");
+    expect(editRoute?.component).toBe(TaskFormComponent);
   });
 });
