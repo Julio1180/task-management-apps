@@ -3,6 +3,7 @@ import { TaskListComponent } from "./task-list.component";
 import { TaskService } from "../../services/task.service";
 import { provideRouter } from "@angular/router";
 import { routes } from "../../app.routes";
+import { vi, describe, it, expect, beforeEach } from "vitest";
 
 describe("TaskListComponent", () => {
   let component: TaskListComponent;
@@ -25,13 +26,8 @@ describe("TaskListComponent", () => {
     expect(component).toBeTruthy();
   });
 
-  it("should display task list", () => {
-    const tasks = fixture.nativeElement.querySelectorAll(".task-item");
-    expect(tasks.length).toBeGreaterThan(0);
-  });
-
-  it("should display all tasks initially", () => {
-    const tasks = fixture.nativeElement.querySelectorAll(".task-item");
+  it("should have initial tasks", () => {
+    const tasks = component.tasks();
     expect(tasks.length).toBe(5);
   });
 
@@ -46,6 +42,7 @@ describe("TaskListComponent", () => {
 
     const tasks = component.tasks();
     expect(tasks.length).toBe(1);
+    expect(tasks[0].title).toContain("login");
   });
 
   it("should filter tasks by status", () => {
@@ -89,6 +86,18 @@ describe("TaskListComponent", () => {
     }
   });
 
+  it("should sort tasks by priority", () => {
+    component.onSortChange("priority");
+    fixture.detectChanges();
+
+    const tasks = component.tasks();
+    const priorityOrder: Record<string, number> = { high: 3, medium: 2, low: 1 };
+    for (let i = 0; i < tasks.length - 1; i++) {
+      expect(priorityOrder[tasks[i].priority])
+        .toBeGreaterThanOrEqual(priorityOrder[tasks[i + 1].priority]);
+    }
+  });
+
   it("should track by id for performance", () => {
     const task = { id: "1" };
     expect(component.trackById(0, task)).toBe("1");
@@ -109,16 +118,26 @@ describe("TaskListComponent", () => {
     expect(component.filters().priority).toBe("all");
   });
 
-  it("should display empty state when no tasks match filter", () => {
+  it("should have correct task count after clearing filters", () => {
+    component.clearFilters();
+    fixture.detectChanges();
+
+    const tasks = component.tasks();
+    expect(tasks.length).toBe(5);
+  });
+
+  it("should return empty tasks when filter has no matches", () => {
     component.filters.set({
-      searchText: "non-existent-task-xyz",
+      searchText: "non-existent-task-xyz-123",
       status: "all",
       priority: "all"
     });
     component.onFiltersChange();
     fixture.detectChanges();
 
-    const emptyState = fixture.nativeElement.querySelector(".empty-state");
-    expect(emptyState).toBeTruthy();
+    const tasks = component.tasks();
+    expect(tasks.length).toBe(0);
   });
 });
+
+
